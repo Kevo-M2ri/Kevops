@@ -11,7 +11,6 @@ void checkEvenOdd(int);
 //main function
 int main() {
     int userInput = 0;
-
     welcome(); //call welcome function
     
     cout << "Please enter an integer: ";
@@ -19,7 +18,6 @@ int main() {
 
     validateInput(userInput); //call validateInput function
     checkEvenOdd(userInput); //call checkEvenOdd function
-
     cout << "Thank you for using this dummy functions project. Goodbye!" << endl;
 
     return 0;
