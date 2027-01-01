@@ -12,20 +12,34 @@ int main() {
     bubble_sort(numbers, SIZE);
     selection_sort(numbers, SIZE);
     insertion_sort(numbers, SIZE);
+    
     quicksort(numbers, 0, SIZE - 1);
-    countingsort(numbers, SIZE);
-
     cout << "Sorted array is: ";
     for (int i = 0; i < SIZE; i++) {
         cout << numbers[i] << " ";
     }
     cout << endl;
 
+    countingsort(numbers, SIZE);
     cout << "Sorted array is: ";
     for(int i = 0; i < SIZE; i++) {
         cout << numbers[i] << " ";
     }
     cout << endl;
+
+    radix_sort(numbers, SIZE);
+    for (int i = 0; i < SIZE; i++) {
+        cout << numbers[i] << " ";
+    }
+    cout << '\n';
+
+    merge_sort(numbers, SIZE);
+
+    cout << "Sorted array: ";
+    for (int i = 0; i < SIZE; ++i) {
+        cout << numbers[i] << " ";
+    }
+    cout << '\n';
 
     return 0;
 }

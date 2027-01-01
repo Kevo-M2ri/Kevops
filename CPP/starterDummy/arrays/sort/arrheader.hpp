@@ -11,8 +11,8 @@ void countingsort(int numbers[], int n);
 int get_max(int numbers[], int n);
 void countingSortByDigit(int numbers[], int n, int exp);
 void radix_sort(int numbers[], int n);
-
-
-
+void merge(int numbers[], int left, int mid, int right);
+void merge_sort_recursive(int numbers[], int left, int right);
+void merge_sort(int numbers[], int n);
 
 #endif

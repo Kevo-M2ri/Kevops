@@ -149,5 +149,82 @@ void countingSortByDigit(int numbers[], int n, int exp) {
 
     
 }
+
 void radix_sort(int numbers[], int n) {
+    int max_val = numbers[0];
+    for (int i = 1; i < n; i++) {
+        if(numbers[i] > max_val) {
+            max_val = numbers[i];
+        }
+    }
+    int exp = 1;
+    vector<int> radix_array[10];
+
+    while (max_val /exp > 0) {
+        for (int i = 0; i < n; i++) {
+            int radix_index = (numbers[i] / exp) % 10;
+            radix_array[radix_index].push_back(numbers[i]);
+        }
+
+        int pos = 0;
+        for (int i = 0; i < 10; i++) {
+            for (int num : radix_array[i]) {
+                numbers[pos++] = num;
+            }
+            radix_array[i].clear();
+        }
+
+        exp *= 10;
+    }
+}
+
+void merge(int numbers[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    std::vector<int> left_arr(n1);
+    std::vector<int> right_arr(n2);
+
+    for(int i = 0; i < n1; ++i) {
+        left_arr[i] = numbers[left + i];
+    }
+
+    for (int j = 0; j < n2; ++j) {
+        right_arr[j] = numbers[mid + 1 + j];
+    }
+
+    int i = 0;
+    int j = 0;
+    int k = left;
+
+    while (i < n1 && j < n2) {
+        if (left_arr[i] <= right_arr[j]) {
+            numbers[k++] = left_arr[i++];
+        }
+        else {
+            numbers[k++] = right_arr[j++];
+        }
+    }
+
+    while (i < n1) {
+        numbers[k++] = left_arr[i++];
+    }
+    while (j < n2) {
+        numbers[k++] = right_arr[j++];
+    }
+}
+
+void merge_sort_recursive(int numbers[], int left, int right) {
+    if (left >= right) return;
+
+    int mid = left + (right - left) / 2;
+
+    merge_sort_recursive(numbers, left, mid);
+    merge_sort_recursive(numbers, mid + 1, right);
+    merge(numbers, left, mid, right);
+}
+
+void merge_sort(int numbers[], int n) {
+    if (n <=1 ) return;
+    merge_sort_recursive(numbers, 0, n - 1);
 }
